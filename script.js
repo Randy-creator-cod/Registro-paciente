@@ -5,11 +5,11 @@ function registrarPaciente() {
   const nombre = document.getElementById('nombre').value.trim();
   const dni = document.getElementById('dni').value.trim();
   const edad = document.getElementById('edad').value.trim();
-  const Telefono = document.getElementById('Telefono').value.trim();
-  const Direccion = document.getElementById('Direccion').value.trim();
   const motivo = document.getElementById('motivo').value.trim();
+  const direccion = document.getElementById('direccion').value.trim();
+  const fono = document.getElementById('fono').value.trim();
 
-  if (nombre === '' || dni === '' || edad === '' || Telefono === '' || Direccion === '' || motivo === '') {
+  if (nombre === '' || dni === '' || edad === '' || motivo === '' || direccion === '' || fono === '') {
     alert("Por favor, complete todos los campos.");
     return;
   }
@@ -23,12 +23,13 @@ function registrarPaciente() {
     alert("La edad debe ser un número positivo.");
     return;
   }
-  if (dni.length !== 9 || isNaN(Telefono)) {
-    alert("El DNI debe tener 9 dígitos numéricos.");
+
+  if (fono.length !== 9 || isNaN(fono)) {
+    alert("El Teléfono debe tener 9 dígitos numéricos.");
     return;
   }
 
-  const paciente = { nombre, dni, edad, Telefono, Direccion, motivo };
+  const paciente = { nombre, dni, edad, motivo, direccion, fono };
 
   if (indiceEditar === -1) {
     pacientes.push(paciente);
@@ -52,9 +53,9 @@ function mostrarPacientes() {
         <td>${p.nombre}</td>
         <td>${p.dni}</td>
         <td>${p.edad}</td>
-        <td>${p.Telefono}</td>
-        <td>${p.Direcion}</td>
         <td>${p.motivo}</td>
+        <td>${p.direccion}</td>
+        <td>${p.fono}</td>
         <td>
           <button class="btn btn-warning btn-sm" onclick="editarPaciente(${i})">Editar</button>
           <button class="btn btn-danger btn-sm" onclick="eliminarPaciente(${i})">Eliminar</button>
@@ -68,9 +69,9 @@ function editarPaciente(i) {
   document.getElementById('nombre').value = p.nombre;
   document.getElementById('dni').value = p.dni;
   document.getElementById('edad').value = p.edad;
-  document.getElementById('Telefono').value = p.Telefono;
-  document.getElementById('Direccion').value = p.Direccion;
   document.getElementById('motivo').value = p.motivo;
+  document.getElementById('direccion').value = p.direccion;
+  document.getElementById('fono').value = p.fono;
   indiceEditar = i;
   document.getElementById('cancelarBtn').classList.remove('d-none');
 }
@@ -92,9 +93,10 @@ function limpiarFormulario() {
   document.getElementById('nombre').value = '';
   document.getElementById('dni').value = '';
   document.getElementById('edad').value = '';
-  document.getElementById('Telefono').value = p.Telefono;
-  document.getElementById('Direccion').value = p.Direccion;
   document.getElementById('motivo').value = '';
+  document.getElementById('direccion').value = '';
+  document.getElementById('fono').value = '';
 }
 
 mostrarPacientes();
+ 
